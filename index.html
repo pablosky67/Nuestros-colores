@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia en Colores</title>
+    <style>
+        /* --- DISEÑO GLOBAL (Colores: Verde y Café) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e5631 0%, #a1887f 100%);
+            color: #3e2723;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        nav {
+            background: rgba(248, 245, 230, 0.9);
+            backdrop-filter: blur(8px);
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            display: flex;
+            justify-content: center;
+            padding: 18px 0;
+            border-bottom: 3px solid #d4af37;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        nav a {
+            color: #5d4037;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 10px;
+        }
+
+        nav a:hover, nav a.active {
+            color: #fff;
+            background: #2e7d32;
+            box-shadow: 0 0 12px rgba(46, 125, 50, 0.5);
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .container {
+            margin-top: 110px;
+            padding: 30px;
+            max-width: 1150px;
+            margin-left: auto;
+            margin-right: auto;
+            flex-grow: 1;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 50px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            color: #1b5e20;
+            margin-bottom: 35px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        h1 { font-size: 2.8rem; }
+        h2 { font-size: 2.4rem; margin-bottom: 15px; }
+
+        /* --- SECCIÓN 1: INICIO --- */
+        .grid-inicio {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .col-texto { flex: 1; }
+        .col-texto p {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #4e342e;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .col-foto {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-photo {
+            max-width: 450px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            border: 6px solid #f8f5e6;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            object-fit: cover;
+        }
+
+        .decorative-heart {
+            width: 70px;
+            margin: 30px auto 0;
+            display: block;
+            opacity: 0.9;
+        }
+
+        /* --- SECCIÓN 2: CARTITAS --- */
+        .subtitulo-seccion {
+            font-size: 1.25rem;
+            color: #5d4037;
+            margin-bottom: 35px;
+        }
+
+        .grid-cartitas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            text-align: left;
+        }
+
+        .tarjeta-carta {
+            background: #fdfbf7;
+            border-left: 5px solid #2e7d32;
+            border-top: 1px solid #e0d0cc;
+            border-right: 1px solid #e0d0cc;
+            border-bottom: 1px solid #e0d0cc;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tarjeta-carta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.2);
+            background: #ffffff;
+        }
+
+        .tarjeta-carta p {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #4e342e;
+            font-style: italic;
+        }
+
+        .icono-carta {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .tarjeta-destacada {
+            border-left: 5px solid #d4af37;
+            background: #fffdf2;
+        }
+        
+        .tarjeta-destacada:hover {
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- SECCIÓN 3: SENTIMIENTOS --- */
+        .capsule-menu {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .capsule-btn {
+            background: #fdfbf7;
+            color: #5d4037;
+            border: 2px solid #a1887f;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .capsule-btn:hover, .capsule-btn.active {
+            background: #2e7d32;
+            color: white;
+            border-color: #1e5631;
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .moment-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .moment-content.active {
+            display: block;
+        }
+
+        .grid-momento {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            background: #fdfbf7;
+            padding: 35px;
+            border-radius: 20px;
+            border: 2px solid #e0d0cc;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+
+        .moment-text {
+            flex: 1.2;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #4e342e;
+        }
+
+        .moment-text p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .moment-photo-container {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+        }
+
+        .moment-photo {
+            max-width: 380px;
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 6px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            object-fit: cover;
+        }
+
+        /* --- SECCIÓN 4: PLAYLIST INTERACTIVA --- */
+        .dedicatoria-playlist {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: #4e342e;
+            max-width: 850px;
+            margin: 0 auto 35px auto;
+            font-style: italic;
+            background: #fdfbf7;
+            padding: 20px 25px;
+            border-radius: 15px;
+            border-left: 4px solid #d4af37;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .grid-playlist {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .playlist-scroll-container {
+            flex: 1.2;
+            max-height: 520px;
+            overflow-y: auto;
+            padding-right: 15px;
+            text-align: left;
+        }
+
+        .playlist-scroll-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .playlist-scroll-container::-webkit-scrollbar-track {
+            background: #f1f0ea;
+            border-radius: 10px;
+        }
+        .playlist-scroll-container::-webkit-scrollbar-thumb {
+            background: #a1887f;
+            border-radius: 10px;
+        }
+        .playlist-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #2e7d32;
+        }
+
+        .playlist-instruccion {
+            font-size: 1.1rem;
+            color: #5d4037;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .track-card {
+            display: flex;
+            align-items: center;
+            background: #fdfbf7;
+            border: 2px solid #e0d0cc;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .track-card:hover {
+            transform: translateX(5px);
+            background: #ffffff;
+            border-color: #2e7d32;
+            box-shadow: 0 5px 15px rgba(46, 125, 50, 0.15);
+        }
+
+        .track-cover {
+            width: 75px;
+            height: 75px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-right: 20px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .track-info {
+            flex: 1;
+        }
+
+        .track-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1b5e20;
+            margin-bottom: 4px;
+        }
+
+        .track-artist {
+            font-size: 1rem;
+            color: #6d4c41;
+        }
+
+        .playlist-photo-container {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 130px;
+        }
+
+        .playlist-side-photo {
+            max-width: 360px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            border: 6px solid #f8f5e6;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .grid-inicio, .grid-momento, .grid-playlist { flex-direction: column; }
+            .col-foto, .moment-photo-container, .playlist-photo-container { order: -1; margin-bottom: 25px; position: static; }
+            .section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav>
+        <a onclick="showSection('inicio')" id="nav-inicio" class="active">🌿 Inicio</a>
+        <a onclick="showSection('mensajes')" id="nav-mensajes">💌 Cartitas</a>
+        <a onclick="showSection('sentimientos')" id="nav-sentimientos">💭 Sentimientos</a>
+        <a onclick="showSection('playlist')" id="nav-playlist">🎵 Playlist</a>
+    </nav>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container">
+
+        <!-- 1. SECCIÓN PRINCIPAL / INICIO -->
+        <div id="inicio" class="section active">
+            <h1>Nuestro Mundo en Verde y Café 🌿🤎</h1>
+            <div class="grid-inicio">
+                <div class="col-texto">
+                    <p>
+                        Bienvenida a este rincón secreto, mi niña chiquita. He diseñado este lugar pensando en cada detalle, 
+                        pero sobre todo, pensando en nosotros. Los colores que ves aquí, este verde lleno de vida y este café 
+                        cálido, no son casualidad. Son los colores de nuestros ojos, los que se encuentran cada día y se dicen 
+                        tantas cosas sin hablar.
+                    </p>
+                    <p>
+                        Este es el inicio de un viaje por nuestros recuerdos y por las cosas bonitas que nos unen. 
+                        Aquí dentro, cada página cuenta una pequeña parte de nuestra historia. Tómate tu tiempo para explorar, 
+                        porque cada mensaje, cada foto y cada canción están aquí porque tienen un significado especial para los dos. 
+                        Espero que sientas todo el amor que puse al crear este universo solo para ti.
+                    </p>
+                </div>
+                <div class="col-foto">
+                    <img src="image_aef79e.jpg" alt="Foto de ella y yo" class="main-photo">
+                </div>
+            </div>
+            <img src="https://img.icons8.com/fluent/144/000000/pixel-heart.png" alt="Corazón Pixel" class="decorative-heart">
+        </div>
+
+        <!-- 2. SECCIÓN MENSAJES BONITOS / CARTITAS -->
+        <div id="mensajes" class="section">
+            <h2>Mensajes para mi Niña 💌</h2>
+            <p class="subtitulo-seccion">Un pequeño recordatorio de lo mucho que significas para mí, guardado para siempre:</p>
+            <div class="grid-cartitas">
+                <div class="tarjeta-carta tarjeta-destacada">
+                    <span class="icono-carta">☀️</span>
+                    <p>"Quiero que nunca olvides que eres mi motivación de cada día. Gracias a ti, a tu apoyo y al amor que me das, siento que puedo lograr absolutamente todo lo que me proponga. Eres mi motor."</p>
+                </div>
+                <div class="tarjeta-carta tarjeta-destacada">
+                    <span class="icono-carta">🛡️❤️</span>
+                    <p>"Quiero que siempre te sientas completamente segura conmigo. Tú lo eres todo para mí, y me encantas exactamente tal y como eres, con cada detalle de tu hermosa forma de ser. Aquí siempre estarás a salvo."</p>
+                </div>
+                <div class="tarjeta-carta tarjeta-destacada">
+                    <span class="icono-carta">🏡👶</span>
+                    <p>"Eres mi todo y jamás en la vida te cambiaría por nadie. Contigo quiero construirlo absolutamente todo, caminar de la mano siempre y cumplir ese hermoso sueño de formar nuestro propio hogar y tener dos hermosos hijos a tu lado."</p>
+                </div>
+                <div class="tarjeta-carta">
+                    <span class="icono-carta">✨</span>
+                    <p>"Eres mi persona favorita en todo el universo entero. No importa el día ni la hora, pensar en ti siempre me alegra el corazón."</p>
+                </div>
+                <div class="tarjeta-carta">
+                    <span class="icono-carta">🪐</span>
+                    <p>"Gracias por regalarme las sonrisas más bonitas del mundo. Adoro cómo se ven tus ojos y la calma que me transmites cuando estamos juntos."</p>
+                </div>
+                <div class="tarjeta-carta">
+                    <span class="icono-carta">🧸</span>
+                    <p>"Cada instante a tu lado es mil veces mejor. Me haces inmensamente feliz y le aportas un brillo único y especial a mi vida diaria."</p>
+                </div>
+                <div class="tarjeta-carta">
+                    <span class="icono-carta">🌱</span>
+                    <p>"Me encanta este mundo verde y café que compartimos. Eres mi refugio seguro y mi recordatorio favorito de las cosas bellas de la vida."</p>
+                </div>
+                <div class="tarjeta-carta">
+                    <span class="icono-carta">💫</span>
+                    <p>"Nunca olvides lo valiosa, única y maravillosa que eres. Estoy muy orgulloso de ti y de la hermosa persona que eres cada día."</p>
+                </div>
+                <div class="tarjeta-carta">
+                    <span class="icono-carta">❤️</span>
+                    <p>"Esta página es solo una muestra chiquita de todo el amor que te tengo. Gracias por ser mi pinguinita hermosa."</p>
+                </div>
+            </div>
+            <img src="https://img.icons8.com/fluent/144/000000/pixel-heart.png" alt="Corazón Pixel" class="decorative-heart">
+        </div>
+
+        <!-- 3. SECCIÓN SENTIMIENTOS -->
+        <div id="sentimientos" class="section">
+            <h2>Lo que causas en mí 💭</h2>
+            <p class="subtitulo-seccion">Abre cada botón para descubrir los sentimientos más profundos que despiertas en mi corazón:</p>
+            
+            <!-- Botones de selección -->
+            <div class="capsule-menu">
+                <button class="capsule-btn active" onclick="showMoment('sentimiento1', this)">❤️ Lo que siento cuando estamos juntos</button>
+                <button class="capsule-btn" onclick="showMoment('sentimiento2', this)">🪐 La magia de tu sonrisa</button>
+                <button class="capsule-btn" onclick="showMoment('sentimiento3', this)">✨ La certeza de nuestro futuro juntos</button>
+            </div>
+
+            <!-- SENTIMIENTO 1 -->
+            <div id="sentimiento1" class="moment-content active">
+                <div class="grid-momento">
+                    <div class="moment-text">
+                        <p><strong>Mi niña hermosa...</strong></p>
+                        <p>Estar junto a ti es, sin duda alguna, la experiencia más bonita de toda mi vida. No te imaginas la inmensa <strong>felicidad</strong> que me inunda el pecho cada vez que te tengo cerca, cuando puedo escuchar tu risa y ver el brillo tan especial de tus ojos. Me haces sentir completo, dichoso y con el corazón lleno.</p>
+                        <p>En este mundo que a veces va tan rápido y lleno de ruido, tú te has convertido en mi refugio. Estar a tu lado me da una <strong>tranquilidad</strong> y una <strong>paz</strong> infinita que jamás había sentido con nadie más; es como si al abrazarte, todos los problemas del exterior desaparecieran por completo y solo importáramos nosotros dos.</p>
+                        <p>Pero al mismo tiempo, me provocas una <strong>emoción</strong> hermosa, una chispa que me hace sonreír como un niño y que me llena de ilusión al pensar en cada segundo que compartimos y en todo el maravilloso futuro que nos espera. Eres mi calma y mi alegría, todo en una sola persona. Estar contigo es sentir que finalmente estoy en el lugar correcto.</p>
+                    </div>
+                    <div class="moment-photo-container">
+                        <img src="image_af64bd.jpg" alt="Lo que siento cuando estamos juntos" class="moment-photo">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SENTIMIENTO 2 -->
+            <div id="sentimiento2" class="moment-content">
+                <div class="grid-momento">
+                    <div class="moment-text">
+                        <p><strong>La magia de tu sonrisa...</strong></p>
+                        <p>No tienes una idea de cómo amo ver que una sonrisa se dibuja en tu rostro. Tienes la forma de tus cachetitos más hermosa de todo el mundo entero, y ver cómo se marcan cuando estás contenta es mi cosa favorita; por eso me fascina llamarte mi <strong>cachetona</strong> hermosa, porque eres perfecta.</p>
+                        <p>Amo con locura la forma en la que te ríes. Es una melodía mágica que borra cualquier rastro de mal día. Cuando te ríes conmigo, despiertas en mí una <strong>felicidad</strong> inmensa y una <strong>emoción</strong> tan viva que no se puede explicar con palabras. Es un instante mágico donde el tiempo se detiene.</p>
+                        <p>Verte sonreír me hace sentir, sin temor a equivocarme, <strong>el hombre más afortunado</strong> de este planeta. Saber que soy yo quien tiene el privilegio de compartir esa alegría contigo es mi mayor orgullo. Nunca dejes de sonreír, mi niña, porque tu sonrisa ilumina por completo mi universo.</p>
+                    </div>
+                    <div class="moment-photo-container">
+                        <img src="image_bc2703.jpg" alt="La magia de tu sonrisa" class="moment-photo">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SENTIMIENTO 3 -->
+            <div id="sentimiento3" class="moment-content">
+                <div class="grid-momento">
+                    <div class="moment-text">
+                        <p><strong>La certeza de nuestro futuro juntos...</strong></p>
+                        <p>Quiero dejarte claro, mirándote a los ojos a través de estas palabras, que para mí eres <strong>la mujer más preciosa de todo el universo</strong>. No existe nadie más, ni existirá jamás. Solo te amo a ti, solo te quiero a ti, y mi corazón te pertenece por completo. Tengo la seguridad absoluta de que <strong>jamás me voy a enamorar de alguien más</strong>; tú eres mi único amor real.</p>
+                        <p>Tengo una meta muy clara en esta vida, mi niña: <strong>solo quiero triunfar y llegar lejos si es a tu lado</strong>. No me interesa el éxito si tú no estás ahí para compartirlo conmigo. Quiero que crezcamos de la mano, que cumplamos cada uno de nuestros propósitos individuales y que juntos alcancemos todo lo que alguna vez soñamos.</p>
+                        <p>Mi mayor ilusión es <strong>formar una hermosa familia contigo</strong>, construir ese rinconcito seguro que sea nuestro hogar y caminar juntos el resto del camino, con la promesa bonita de cuidarnos, apoyarnos en las buenas y en las malas, hasta que la vida nos bendiga y <strong>lleguemos a hacernos viejitos juntos</strong>. Contigo lo quiero todo, para siempre.</p>
+                    </div>
+                    <div class="moment-photo-container">
+                        <img src="hijos.jpg" alt="La certeza de nuestro futuro juntos" class="moment-photo">
+                    </div>
+                </div>
+            </div>
+
+            <img src="https://img.icons8.com/fluent/144/000000/pixel-heart.png" alt="Corazón Pixel" class="decorative-heart">
+        </div>
+
+        <!-- 4. SECCIÓN PLAYLIST -->
+        <div id="playlist" class="section">
+            <h2>Nuestra Sintonía Estelar 🎵🪐</h2>
+            
+            <!-- EL NUEVO MENSAJE DEDICADO -->
+            <p class="dedicatoria-playlist">
+                "Cada una de estas canciones es sumamente importante para los dos y guarda un pedacito de nuestra historia. 
+                Quiero que sepas que cada melodía de amor que está aquí me recuerda por completo a ti, me hace pensarte al instante 
+                y le da sentido a todo lo que siente mi corazón. Eres mi canción favorita."
+            </p>
+
+            <div class="grid-playlist">
+                
+                <!-- Lista Deslizable de Canciones -->
+                <div class="playlist-scroll-container">
+                    <p class="playlist-instruccion">Haz clic en cualquier canción para escucharla juntos en Spotify:</p>
+                    
+                    <!-- CANCIÓN 1 -->
+                    <a href="https://open.spotify.com/intl-es/track/5qgKMgbDQR0xDpHJpNxCcF?si=a8cf834964c44abd" target="_blank" class="track-card">
+                        <img src="portada1.jpg" alt="Portada Salvia" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">Salvia</div>
+                            <div class="track-artist">Ataquemos</div>
+                        </div>
+                    </a>
+
+                    <!-- CANCIÓN 2 -->
+                    <a href="https://open.spotify.com/intl-es/track/0jGaJoUS3hzP5tBR0dzILq?si=4c07c46255ac4a83" target="_blank" class="track-card">
+                        <img src="portada2.jpg" alt="Portada Contigo" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">Contigo</div>
+                            <div class="track-artist">Ataquemos</div>
+                        </div>
+                    </a>
+
+                    <!-- CANCIÓN 3 -->
+                    <a href="https://open.spotify.com/intl-es/track/1nfiPnAkbyLFUZ9PKHTCSS?si=04b73bd441e54778" target="_blank" class="track-card">
+                        <img src="portada3.jpg" alt="Portada Cómplice Eterno" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">Cómplice Eterno</div>
+                            <div class="track-artist">pablorico</div>
+                        </div>
+                    </a>
+
+                    <!-- CANCIÓN 4 -->
+                    <a href="https://open.spotify.com/intl-es/track/7s41ZGjQB5Ur8T0fQlk5uM?si=06eebebc792b47a7" target="_blank" class="track-card">
+                        <img src="portada4.jpg" alt="Portada Quiero Ver" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">Quiero Ver</div>
+                            <div class="track-artist">Café Tacvba</div>
+                        </div>
+                    </a>
+
+                    <!-- CANCIÓN 5 -->
+                    <a href="https://open.spotify.com/intl-es/track/0rsiBqCZgi9qYGmYFc5RJw?si=73c0d8c50f024ed7" target="_blank" class="track-card">
+                        <img src="portada5.jpg" alt="Portada Con el roce de tu piel" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">Con el roce de tu piel</div>
+                            <div class="track-artist">Sur 16</div>
+                        </div>
+                    </a>
+
+                    <!-- CANCIÓN 6 -->
+                    <a href="https://open.spotify.com/intl-es/track/4serqsqV9tiDFnr6DtFFwW?si=695a9643ab3f4865" target="_blank" class="track-card">
+                        <img src="portada6.jpg" alt="Portada Eres mi hogar" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">Eres mi hogar</div>
+                            <div class="track-artist">Los Prisioneros</div>
+                        </div>
+                    </a>
+
+                    <!-- CANCIÓN 7 -->
+                    <a href="https://open.spotify.com/intl-es/track/4jjFjbqCTkaN1mGb0BMYl2?si=f51af604123248a3" target="_blank" class="track-card">
+                        <img src="portada7.jpg" alt="Portada Amar de nuevo" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">Amar de nuevo</div>
+                            <div class="track-artist">Rauw Alejandro</div>
+                        </div>
+                    </a>
+
+                    <!-- CANCIÓN 8 -->
+                    <a href="https://open.spotify.com/intl-es/track/3FSR16M70JpYAQ2bSDRrwn?si=9907579c013140c5" target="_blank" class="track-card">
+                        <img src="portada8.jpg" alt="Portada Solo tú" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">Solo tú</div>
+                            <div class="track-artist">Matia Bazar</div>
+                        </div>
+                    </a>
+
+                    <!-- CANCIÓN 9 -->
+                    <a href="https://open.spotify.com/intl-es/track/7En6auflGF77X5sVxEMJM9?si=b595c7c1a0d24418" target="_blank" class="track-card">
+                        <img src="portada9.jpg" alt="Portada La mujer que yo amo" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">La mujer que yo amo</div>
+                            <div class="track-artist">La Misma Gente</div>
+                        </div>
+                    </a>
+
+                    <!-- CANCIÓN 10 -->
+                    <a href="https://open.spotify.com/intl-es/track/1IYECUyo9zVxwCg2rGiEAW?si=07e352ffbe4a40f2" target="_blank" class="track-card">
+                        <img src="portada10.jpg" alt="Portada Mi mundo gira contigo" class="track-cover">
+                        <div class="track-info">
+                            <div class="track-title">Mi mundo gira contigo</div>
+                            <div class="track-artist">Lemongrass</div>
+                        </div>
+                    </a>
+
+                </div>
+
+                <!-- Foto Fija al Costado Derecho -->
+                <div class="playlist-photo-container">
+                    <img src="image_bc92e3.jpg" alt="Nuestra Foto" class="playlist-side-photo">
+                </div>
+
+            </div>
+            <img src="https://img.icons8.com/fluent/144/000000/pixel-heart.png" alt="Corazón Pixel" class="decorative-heart">
+        </div>
+
+    </div>
+
+    <!-- LÓGICA DE NAVEGACIÓN -->
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.getElementById(sectionId).classList.add('active');
+            document.getElementById('nav-' + sectionId).classList.add('active');
+        }
+
+        function showMoment(momentId, btn) {
+            document.querySelectorAll('.moment-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.capsule-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+
+            document.getElementById(momentId).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>
